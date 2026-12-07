@@ -315,6 +315,7 @@ async function restoreOffer(force){
   try{
     setSync('☁️ 기록 확인 중…');
     const r=await fetch(SYNC_URL+'?name='+encodeURIComponent(S.name));const j=await r.json();
+    if(!force&&Object.keys(S.ans).length)return;
     if(!j.ok||!j.rows||!j.rows.length){setSync(force?'☁️ 불러올 기록이 없어요':'☁️ 준비');if(force)alert('시트에 이 이름('+S.name+')으로 된 기록이 없어요.');return;}
     if(!confirm('선생님 시트에 '+S.name+'의 풀이 기록 '+j.rows.length+'개가 있어요. 이 기기로 불러올까요?'))return;
     const pos=DATA.days.map(d=>new Map(d.map((id,k)=>[id,k])));
